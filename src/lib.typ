@@ -21,7 +21,6 @@
 #let homework(
   title: "",
   author: "",
-  collaborators: [],
   course-code: "",
   course-name: "",
   instructor: "",
@@ -31,30 +30,38 @@
   body,
 ) = {
   set document(title: title, author: author)
-  set page(paper: paper-size)
-
-  align(center + horizon)[
-    #strong(text(size: 24pt)[#title])
-
-    #strong(text(size: 18pt)[#author])
-
-    #text(size: 18pt)[Due: #due]
-
-    #text(size: 18pt)[Course: #course-code #course-name]
-
-    #text(size: 18pt)[Semester: #semester]
-
-    #text(size: 18pt)[Instructor: #instructor]
-  ]
   set page(
-    header: [
-      #title #h(1fr) #author
-    ],
+    paper: paper-size,
     footer: [
-      #align(
-        right,
-      )[#context counter(page).display() of #context counter(page).final().first()]
+      #author #h(1fr) #course-code #course-name #title #h(1fr) #context counter(page).display() of #context counter(page).final().first()
     ],
   )
+  grid(
+    columns: (3fr, 2fr),
+    align: (left + top, right + top),
+    [
+      #text(
+        size: 24pt,
+        weight: "bold",
+        font: "New Computer Modern",
+      )[#title]\
+      #v(1em)
+      #text(
+        size: 16pt,
+      )[#course-code #course-name]
+    ],
+    [
+      #text(
+        size: 18pt,
+        weight: "bold",
+      )[
+        #author
+      ]
+      #v(1em)
+      #text(size: 16pt)[#due]
+    ],
+  )
+  line(length: 100%, stroke: 0.5pt)
+  v(1em)
   body
 }
