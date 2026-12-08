@@ -5,7 +5,6 @@
 #show: homework.with(
   title: "",
   author: "",
-  collaborators: [],
   course-code: "",
   course-name: "",
   instructor: "",
